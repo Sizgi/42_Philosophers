@@ -11,7 +11,7 @@ This repository contains my modular, multi-threaded solution written in C for th
 
 ## 🛑 Disclaimer for 42 Students
 
-This project is a vital milestone in learning concurrency. Please do not copy, fork, or reuse this code blindly for your own submission. The goal of 42 is to learn through struggles and breakthroughs. If you are stuck, read through the logic below, profile your threads, or discuss it with peers—but write your own code. Let's keep it fair and fun!
+This project is a vital milestone in learning concurrency. Please do not copy, fork, or reuse this code blindly for your own submission. The goal of 42 is to learn through struggles and breakthroughs. If you are stuck, read through the logic below, profile your threads, or discuss it with peers—but write your own code. Embrace the struggle and trust the process!
 
 ---
 
@@ -28,11 +28,13 @@ Clone the repository and build the executable seamlessly:
 
 ```bash
 git clone <your-repo-link> && cd philosophers && make
+```
 🏃‍♂️ Running the Program
 The simulation accepts 4 mandatory parameters and 1 optional parameter. The order of arguments is strict:
 
-Bash
+```bash
 ./philo [total_philosophers] [time_to_die] [time_to_eat] [time_to_sleep] [max_meals]
+```
 total_philosophers: The number of philosophers and forks at the table (acceptable range: 1-200).
 
 time_to_die (ms): Maximum time a philosopher can survive without eating since their last meal.
@@ -44,18 +46,19 @@ time_to_sleep (ms): The duration spent sleeping after finishing a meal.
 max_meals (Optional): If specified, the simulation finishes safely after everyone completes at least this many meals.
 
 Practical Examples
+
 1. Standard Simulation (Should run infinitely)
-
-Bash
+```bash
 ./philo 4 410 200 200
+```
 2. Simulation with Meal Limits (Terminates cleanly after 5 meals)
-
-Bash
+```bash
 ./philo 5 800 200 200 5
-3. Single Philosopher Case (Will inevitably starve due to lacking a second fork)
 
-Bash
+3. Single Philosopher Case (Will inevitably starve due to lacking a second fork)
+```bash
 ./philo 1 800 200 200
+```
 💡 Project Architecture & Implementation Details
 My solution splits responsibilities across a clean, modular file hierarchy to comply with 42 code standards and ensure absolute maintainability:
 
@@ -99,13 +102,16 @@ This breaks the circular wait condition entirely, ensuring the system remains ma
 🛠️ Compilation Commands
 Wipe intermediate compiled object files:
 
-Bash
+```bash
 make clean
 Perform a complete deep-clean (removes object directory, dependency trackers, and binary):
+```
 
-Bash
+```bash
 make fclean
 Recompile the entire project from scratch:
+```
 
-Bash
+```bash
 make re
+```
