@@ -54,11 +54,12 @@ Practical Examples
 2. Simulation with Meal Limits (Terminates cleanly after 5 meals)
 ```bash
 ./philo 5 800 200 200 5
-
+```
 3. Single Philosopher Case (Will inevitably starve due to lacking a second fork)
 ```bash
 ./philo 1 800 200 200
 ```
+
 💡 Project Architecture & Implementation Details
 My solution splits responsibilities across a clean, modular file hierarchy to comply with 42 code standards and ensure absolute maintainability:
 
@@ -100,18 +101,16 @@ This breaks the circular wait condition entirely, ensuring the system remains ma
 💡 My Solution: To enforce fairness, I introduced a precise round-robin scheduler via can_eat_this_round. Synchronized around a tracking variable (round), odd-numbered simulations force philosophers to compute whether they are permitted to compete for resources in the current phase. If a philosopher is scheduled to wait, they step back, giving their starving neighbors immediate, guaranteed access to the forks.
 
 🛠️ Compilation Commands
-Wipe intermediate compiled object files:
 
+Wipe intermediate compiled object files:
 ```bash
 make clean
-Perform a complete deep-clean (removes object directory, dependency trackers, and binary):
 ```
-
+Perform a complete deep-clean (removes object directory, dependency trackers, and binary):
 ```bash
 make fclean
-Recompile the entire project from scratch:
 ```
-
+Recompile the entire project from scratch:
 ```bash
 make re
 ```
