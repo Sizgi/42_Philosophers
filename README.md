@@ -1,4 +1,4 @@
-Markdown
+
 # 42 Philosophers - The Dining Philosophers Problem
 
 Hey there! Welcome to my **Philosophers** project! 🍝🎉
